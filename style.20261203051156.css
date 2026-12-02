@@ -4831,6 +4831,17 @@ picture { display: contents; }
 
 .article-byline{font-family:'Montserrat',sans-serif;font-size:.8rem;line-height:1.5;color:#6f6a5f;margin:0 0 1.4rem;letter-spacing:.01em;}
 .article-byline strong{color:#3a4453;font-weight:600;}
+/* Project photos inside blog posts (inserted by _tools/assemble_post.py) */
+.article-figure{margin:0 0 1.6rem;}
+.article-prose .article-figure{margin:.6rem 0 1rem;}
+.article-figure img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;background:#f0eee9;}
+.article-figure figcaption{font-family:'Montserrat',sans-serif;font-size:.78rem;line-height:1.5;color:#6f6a5f;margin-top:.55rem;}
+.article-figure figcaption a{color:#3a4453;font-weight:600;}
+/* "Summarize with AI" link row on blog posts */
+.ai-summarize{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:-.6rem 0 1.4rem;font-family:'Montserrat',sans-serif;font-size:.75rem;}
+.ai-summarize-label{color:#6f6a5f;font-weight:600;letter-spacing:.04em;margin-right:.2rem;}
+.ai-summarize a{display:inline-block;padding:.35rem .8rem;border:1px solid rgba(31,42,58,.25);border-radius:999px;color:var(--dark);font-weight:600;text-decoration:none;transition:border-color .2s ease,color .2s ease;}
+.ai-summarize a:hover,.ai-summarize a:focus-visible{border-color:var(--gold-dark);color:var(--gold-dark);}
 
 
 /* BuildZoom contractor badge (footer, cream bg) - sized to match the 36px social icons */
