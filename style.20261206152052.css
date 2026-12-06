@@ -4831,6 +4831,12 @@ picture { display: contents; }
 
 .article-byline{font-family:'Montserrat',sans-serif;font-size:.8rem;line-height:1.5;color:#6f6a5f;margin:0 0 1.4rem;letter-spacing:.01em;}
 .article-byline strong{color:#3a4453;font-weight:600;}
+/* Project photos inside blog posts (inserted by _tools/assemble_post.py) */
+.article-figure{margin:0 0 1.6rem;}
+.article-prose .article-figure{margin:.6rem 0 1rem;}
+.article-figure img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover;background:#f0eee9;}
+.article-figure figcaption{font-family:'Montserrat',sans-serif;font-size:.78rem;line-height:1.5;color:#6f6a5f;margin-top:.55rem;}
+.article-figure figcaption a{color:#3a4453;font-weight:600;}
 /* "Summarize with AI" link row on blog posts */
 .ai-summarize{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:-.6rem 0 1.4rem;font-family:'Montserrat',sans-serif;font-size:.75rem;}
 .ai-summarize-label{color:#6f6a5f;font-weight:600;letter-spacing:.04em;margin-right:.2rem;}
