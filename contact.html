@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" /></noscript>
-  <link rel="stylesheet" href="style.20261208182624.css" />
+  <link rel="stylesheet" href="style.20261209084042.css" />
   <!-- Google Tag Manager -->
   <script>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,i){var loaded=false;function g(){if(loaded)return;loaded=true;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}var ev=['scroll','mousemove','touchstart','click','keydown'];function t(){ev.forEach(function(e){w.removeEventListener(e,t)});g();}ev.forEach(function(e){w.addEventListener(e,t,{passive:true})});})(window,document,'script','dataLayer','GTM-NJXQKZ6K');</script>
   <!-- End Google Tag Manager -->
@@ -262,7 +262,7 @@ fbq('track', 'PageView');
     </div>
   </footer>
 
-  <script src="script.20261208182624.js"></script>
+  <script src="script.20261209084042.js"></script>
   <script>
   (function(){
     var form = document.getElementById('uhForm');
@@ -297,8 +297,28 @@ fbq('track', 'PageView');
         try{ fetch(SHEET_ENDPOINT, {method:'POST', mode:'no-cors',
           headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data)}); }catch(err){}
       }
-      send.then(function(res){
-        if(res && res.success){
+      // 3) GoHighLevel inbound webhook -> contact + tag + note + notification (same workflow as service pages)
+      var ghl = Promise.resolve(false);
+      if(typeof GHL_LEAD_WEBHOOK !== 'undefined'){
+        var attr = (typeof leadAttribution !== 'undefined') ? leadAttribution : {};
+        var nameParts = (data.name||'').trim().split(/\s+/);
+        var ghlPayload = {
+          first_name: nameParts.shift() || '', last_name: nameParts.join(' '), full_name: (data.name||'').trim(),
+          phone: data.phone, email: data.email, zip: data.zip, address: data.address,
+          project_type: data.project_type, budget: data.budget, timeline: data.timeline,
+          message: data.message, phone_consent: data.phone_consent,
+          service_page: 'contact', page_url: window.location.href.split('#')[0],
+          form_name: 'Contact page form', source: 'Website - Contact page form',
+          utm_source: attr.utm_source||'', utm_medium: attr.utm_medium||'', utm_campaign: attr.utm_campaign||'',
+          utm_term: attr.utm_term||'', utm_content: attr.utm_content||'', gclid: attr.gclid||'', fbclid: attr.fbclid||'',
+          landing_page: attr.landing_page||'', referrer: attr.referrer||'', submitted_at: new Date().toISOString()
+        };
+        ghl = fetch(GHL_LEAD_WEBHOOK, {method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify(ghlPayload), keepalive: true}).then(function(r){ return r.ok; }).catch(function(){ return false; });
+      }
+      Promise.all([send.catch(function(){ return null; }), ghl]).then(function(results){
+        var res = results[0]; var ghlOk = results[1];
+        if((res && res.success) || ghlOk){
           // Track the lead for GA4 (via GTM dataLayer) and Meta Pixel
           try{ window.dataLayer = window.dataLayer || []; dataLayer.push({event:'generate_lead', form_name:'contact', project_type:data.project_type||'', budget:data.budget||''}); }catch(err){}
           try{ if(window.fbq) fbq('track','Lead',{content_name:'Contact Form'}); }catch(err){}
@@ -309,9 +329,6 @@ fbq('track', 'PageView');
           statusEl.className = 'uh-status err';
           statusEl.textContent = 'Something went wrong. Please call 650-866-5665 or email info@theuniqhaus.com.';
         }
-      }).catch(function(){
-        statusEl.className = 'uh-status err';
-        statusEl.textContent = 'Network error. Please call 650-866-5665 or email info@theuniqhaus.com.';
       }).finally(function(){ btn.disabled = false; btn.textContent = orig; });
     });
   })();
