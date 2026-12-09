@@ -55,7 +55,7 @@
   </url>
   <url>
     <loc>https://theuniqhaus.com/blog.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -974,6 +974,12 @@
   <url>
     <loc>https://theuniqhaus.com/blog-remodeling-rental-property-california.html</loc>
     <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://theuniqhaus.com/blog-mechanics-lien-remodel-california.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -4906,3 +4906,29 @@ picture { display: contents; }
   .call-wrap--mobile .call-menu{position:fixed;top:calc(env(safe-area-inset-top) + 4.6rem);left:1rem;right:1rem;min-width:0;}
   .call-menu-item{padding:.95rem .9rem;}
 }
+
+/* Service page consultation form inside the dark CTA band (.bro-cta--form) */
+.bro-cta--form{text-align:left;}
+.bro-cta--form .cta-split{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;}
+.bro-cta--form .cta-copy .eyebrow{text-align:left !important;}
+.bro-cta--form .cta-copy h2{margin-bottom:.4rem;}
+.cta-points{list-style:none;padding:0;margin:0 0 1.6rem;display:grid;gap:.7rem;}
+.cta-points li{position:relative;padding-left:1.7rem;color:#dfe4ea;font-size:1rem;}
+.cta-points li::before{content:"";position:absolute;left:0;top:.45em;width:.9rem;height:.5rem;border-left:2px solid #d8c39a;border-bottom:2px solid #d8c39a;transform:rotate(-45deg);}
+.cta-form{background:#fff;color:#1f2a3a;border-radius:6px;padding:clamp(1.4rem,3vw,2.2rem);box-shadow:0 24px 60px rgba(0,0,0,.35);}
+.cta-form-title{font-family:var(--serif,'Cormorant Garamond',Georgia,serif);font-size:1.6rem;color:#1f2a3a;margin:0 0 1.1rem;}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1rem;}
+.cta-grid .full{grid-column:1/-1;}
+.cta-form .f{display:flex;flex-direction:column;gap:.35rem;font-family:var(--sans,'Montserrat',sans-serif);font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4a5462;}
+.cta-form .f em{color:#a8742a;font-style:normal;}
+.cta-form input,.cta-form select,.cta-form textarea{font:inherit;font-size:1rem;font-weight:400;letter-spacing:0;text-transform:none;color:#1f2a3a;border:1px solid #cfd5dc;border-radius:4px;padding:.7rem .8rem;background:#fff;width:100%;}
+.cta-form textarea{resize:vertical;min-height:84px;}
+.cta-form input:focus,.cta-form select:focus,.cta-form textarea:focus{outline:2px solid #b8943f;outline-offset:1px;border-color:#b8943f;}
+.cta-form .invalid{border-color:#c0392b;}
+.cta-form .hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+.cta-submit{width:100%;margin-top:1.2rem;padding:1rem;font-size:.95rem;border:0;cursor:pointer;}
+.cta-submit[disabled]{opacity:.6;cursor:wait;}
+.cta-note{font-family:var(--sans,'Montserrat',sans-serif);font-size:.74rem;color:#6f6a5f;margin:.7rem 0 0;text-align:center;}
+.cta-status{font-family:var(--sans,'Montserrat',sans-serif);font-size:.92rem;margin:.6rem 0 0;text-align:center;}
+.cta-status.ok{color:#1f6b3a;} .cta-status.err{color:#c0392b;}
+@media (max-width:860px){.bro-cta--form .cta-split{grid-template-columns:1fr;}.cta-grid{grid-template-columns:1fr;}}
