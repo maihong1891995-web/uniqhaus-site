@@ -2610,3 +2610,101 @@ if (svcModal) {
   document.addEventListener('click', function(e){ if (!e.target.closest('.call-wrap')) closeAll(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeAll(); });
 })();
+
+/* ─── Lead forms → GoHighLevel inbound webhook (+ Web3Forms email backup) ────
+   Any <form data-lead-form> on the site uses this. The webhook URL only accepts
+   incoming data, so it is safe to ship in public JS (no API key here).          */
+const GHL_LEAD_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/lPeWcJhE6QlRDOXLXDPd/webhook-trigger/4354828d-ccb3-4a38-ad02-b04a1f57e32a';
+
+// First-touch attribution for this visit (ad click ids + UTM tags + landing page)
+const leadAttribution = (() => {
+  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
+  let saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem('uh_attr') || '{}'); } catch (e) { saved = {}; }
+  const params = new URLSearchParams(window.location.search);
+  if (keys.some((k) => params.get(k))) {
+    saved = {};
+    keys.forEach((k) => { if (params.get(k)) saved[k] = params.get(k).slice(0, 200); });
+    saved.landing_page = window.location.pathname;
+    saved.referrer = document.referrer.slice(0, 200);
+  } else if (!saved.landing_page) {
+    saved.landing_page = window.location.pathname;
+    saved.referrer = document.referrer.slice(0, 200);
+  }
+  try { sessionStorage.setItem('uh_attr', JSON.stringify(saved)); } catch (e) { /* private mode */ }
+  return saved;
+})();
+
+document.querySelectorAll('form[data-lead-form]').forEach((form) => {
+  const status = form.querySelector('.cta-status');
+  const button = form.querySelector('button[type="submit"]');
+  const say = (msg, ok) => { if (status) { status.textContent = msg; status.className = 'cta-status ' + (ok ? 'ok' : 'err'); } };
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    let valid = true;
+    form.querySelectorAll('[required]').forEach((el) => {
+      const v = el.value.trim();
+      const bad = !v || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) || (el.type === 'tel' && v.replace(/\D/g, '').length < 10);
+      el.classList.toggle('invalid', bad);
+      if (bad) valid = false;
+    });
+    if (!valid) { say('Please add your name, a valid phone number, and email.', false); return; }
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (data.company_website) { say('Thank you! We will be in touch soon.', true); form.reset(); return; } // honeypot: bots only
+
+    const fullName = (data.name || '').trim();
+    const parts = fullName.split(/\s+/);
+    const payload = {
+      first_name: parts.shift() || '',
+      last_name: parts.join(' '),
+      full_name: fullName,
+      phone: (data.phone || '').trim(),
+      email: (data.email || '').trim(),
+      zip: (data.zip || '').trim(),
+      project_type: data.project_type || '',
+      message: (data.message || '').trim(),
+      service_page: data.service_page || window.location.pathname.replace(/^\/|\.html$/g, ''),
+      page_url: window.location.href.split('#')[0],
+      form_name: form.dataset.leadForm || 'Website form',
+      source: 'Website - ' + (form.dataset.leadForm || 'form'),
+      utm_source: leadAttribution.utm_source || '',
+      utm_medium: leadAttribution.utm_medium || '',
+      utm_campaign: leadAttribution.utm_campaign || '',
+      utm_term: leadAttribution.utm_term || '',
+      utm_content: leadAttribution.utm_content || '',
+      gclid: leadAttribution.gclid || '',
+      fbclid: leadAttribution.fbclid || '',
+      landing_page: leadAttribution.landing_page || '',
+      referrer: leadAttribution.referrer || '',
+      submitted_at: new Date().toISOString(),
+    };
+
+    if (button) { button.disabled = true; button.dataset.label = button.textContent; button.textContent = 'Sending...'; }
+    say('', true);
+
+    const toGhl = fetch(GHL_LEAD_WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      keepalive: true,
+    }).then((r) => r.ok).catch(() => false);
+    const toEmail = submitToWeb3Forms(form, {
+      subject: `New website lead: ${payload.project_type || 'Project'} (${payload.service_page})`,
+      ...Object.fromEntries(Object.entries(payload).filter(([k]) => k.startsWith('utm_') || ['gclid', 'fbclid', 'landing_page'].includes(k))),
+    }).catch(() => false);
+
+    const [ghlOk, emailOk] = await Promise.all([toGhl, toEmail]);
+    if (button) { button.disabled = false; button.textContent = button.dataset.label; }
+
+    if (ghlOk || emailOk) {
+      trackEvent('generate_lead', { form_name: payload.form_name, service_page: payload.service_page, project_type: payload.project_type });
+      if (typeof window.fbq === 'function') window.fbq('track', 'Lead', { content_name: payload.project_type, content_category: payload.service_page });
+      form.reset();
+      say('Thank you! We received your request and will reach out shortly.', true);
+    } else {
+      say('Sorry, something went wrong. Please call us at 650-866-5665.', false);
+    }
+  });
+});
