@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" /><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;800&display=swap" /></noscript>
-  <link rel="stylesheet" href="style.20261213205820.css" />
+  <link rel="stylesheet" href="style.20261214160723.css" />
   <!-- Google Tag Manager -->
   <script>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,i){var loaded=false;function g(){if(loaded)return;loaded=true;w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}var ev=['scroll','mousemove','touchstart','click','keydown'];function t(){ev.forEach(function(e){w.removeEventListener(e,t)});g();}ev.forEach(function(e){w.addEventListener(e,t,{passive:true})});})(window,document,'script','dataLayer','GTM-NJXQKZ6K');</script>
   <!-- End Google Tag Manager -->
@@ -173,7 +173,7 @@ fbq('track', 'PageView');
             </div>
             <div class="uh-field">
               <label for="uh-zip">Zip</label>
-              <input id="uh-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" />
+              <input id="uh-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 95125" />
             </div>
             <div class="uh-field">
               <label for="uh-address">Address</label>
@@ -262,7 +262,7 @@ fbq('track', 'PageView');
     </div>
   </footer>
 
-  <script src="script.20261213205820.js"></script>
+  <script src="script.20261214160723.js"></script>
   <script>
   (function(){
     var form = document.getElementById('uhForm');
@@ -274,6 +274,23 @@ fbq('track', 'PageView');
     form.addEventListener('submit', function(e){
       e.preventDefault();
       if(form.botcheck && form.botcheck.checked) return; // honeypot
+      // strict email + zip first (GHL rejects malformed emails such as name@gmail...com), with a typo suggestion
+      if(window.uhCheckEmail){
+        var ec = window.uhCheckEmail(form.email.value);
+        if(!ec.ok){
+          statusEl.className = 'uh-status err';
+          statusEl.textContent = ec.suggestion ? 'Please check your email. Did you mean ' + ec.suggestion + '? ' : 'Please check your email address (for example name@gmail.com).';
+          if(ec.suggestion){
+            var fx = document.createElement('button'); fx.type='button'; fx.className='cta-fix'; fx.textContent='Use this email';
+            fx.addEventListener('click', function(){ form.email.value = ec.suggestion; statusEl.textContent=''; statusEl.className='uh-status'; });
+            statusEl.appendChild(fx);
+          }
+          form.email.focus(); return;
+        }
+      }
+      if(form.zip.value.trim() && !/^\d{5}$/.test(form.zip.value.trim())){
+        statusEl.className = 'uh-status err'; statusEl.textContent = 'Zip code should be 5 digits, for example 95125.'; form.zip.focus(); return;
+      }
       if(!form.checkValidity()){ form.reportValidity(); return; }
       btn.disabled = true; var orig = btn.textContent; btn.textContent = 'Sending...';
       statusEl.className = 'uh-status'; statusEl.textContent = '';
