@@ -55,7 +55,7 @@
   </url>
   <url>
     <loc>https://theuniqhaus.com/blog.html</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1028,6 +1028,12 @@
   <url>
     <loc>https://theuniqhaus.com/blog-septic-system-remodel-santa-clara-county.html</loc>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://theuniqhaus.com/blog-inherited-home-remodel-prop-19.html</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
