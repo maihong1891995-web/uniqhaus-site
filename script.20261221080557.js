@@ -2635,6 +2635,28 @@ const leadAttribution = (() => {
   return saved;
 })();
 
+// Strict email check (GHL rejects malformed emails, e.g. "name@gmail...com") + typo suggestions.
+const EMAIL_DOMAIN_FIXES = {
+  'gmial.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com',
+  'gmaill.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmail.om': 'gmail.com',
+  'gmail.comm': 'gmail.com', 'gmail.cmo': 'gmail.com', 'yahooo.com': 'yahoo.com', 'yaho.com': 'yahoo.com', 'yahoo.con': 'yahoo.com',
+  'yahoo.co': 'yahoo.com', 'hotmial.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmail.con': 'hotmail.com',
+  'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com', 'iclod.com': 'icloud.com', 'icloud.con': 'icloud.com', 'icloud.co': 'icloud.com',
+};
+window.uhCheckEmail = (raw) => {
+  const v = String(raw || '').trim().toLowerCase();
+  const ok = /^[a-z0-9_%+'-]+(\.[a-z0-9_%+'-]+)*@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}$/.test(v);
+  const m = v.replace(/\.{2,}/g, '.').match(/^([^@\s]+)@([^@\s]+)$/);
+  let suggestion = '';
+  if (m) {
+    const domain = m[2].replace(/^\.+|\.+$/g, '');
+    const fixed = EMAIL_DOMAIN_FIXES[domain] || domain;
+    const candidate = `${m[1].replace(/^\.+|\.+$/g, '')}@${fixed}`;
+    if (candidate !== v && /^[^@\s]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(candidate)) suggestion = candidate;
+  }
+  return { ok: ok && !EMAIL_DOMAIN_FIXES[v.split('@')[1]], suggestion };
+};
+
 document.querySelectorAll('form[data-lead-form]').forEach((form) => {
   const status = form.querySelector('.cta-status');
   const button = form.querySelector('button[type="submit"]');
@@ -2645,10 +2667,30 @@ document.querySelectorAll('form[data-lead-form]').forEach((form) => {
     let valid = true;
     form.querySelectorAll('[required]').forEach((el) => {
       const v = el.value.trim();
-      const bad = !v || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(v)) || (el.type === 'tel' && v.replace(/\D/g, '').length < 10);
+      const bad = !v || (el.type === 'email' && !window.uhCheckEmail(v).ok) || (el.type === 'tel' && v.replace(/\D/g, '').length < 10);
       el.classList.toggle('invalid', bad);
       if (bad) valid = false;
     });
+    const emailEl = form.querySelector('input[type="email"]');
+    const emailCheck = emailEl ? window.uhCheckEmail(emailEl.value) : { ok: true };
+    if (emailEl && emailEl.value.trim() && !emailCheck.ok) {
+      emailEl.classList.add('invalid');
+      if (emailCheck.suggestion) {
+        say(`Please check your email. Did you mean ${emailCheck.suggestion}? `, false);
+        const fix = document.createElement('button');
+        fix.type = 'button'; fix.className = 'cta-fix'; fix.textContent = 'Use this email';
+        fix.addEventListener('click', () => { emailEl.value = emailCheck.suggestion; emailEl.classList.remove('invalid'); say('', true); });
+        status.appendChild(fix);
+      } else {
+        say('Please check your email address (for example name@gmail.com).', false);
+      }
+      return;
+    }
+    const zipEl = form.querySelector('input[name="zip"]');
+    if (zipEl && zipEl.value.trim() && !/^\d{5}$/.test(zipEl.value.trim())) {
+      zipEl.classList.add('invalid'); say('Zip code should be 5 digits, for example 95125.', false); return;
+    }
+    if (zipEl) zipEl.classList.remove('invalid');
     if (!valid) { say('Please add your name, a valid phone number, and email.', false); return; }
 
     const data = Object.fromEntries(new FormData(form).entries());
