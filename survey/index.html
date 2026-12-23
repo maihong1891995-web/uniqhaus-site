@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Customer Satisfaction Survey | UniqHaus</title>
+<link rel="icon" href="/assets/images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--dark:#1f2a3a;--ink:#2e333b;--gold:#d8c39a;--gold-l:#e7d6b5;--gold-d:#bda276;--cream:#f5f0e8;--off:#faf8f4;--muted:#7a7f87;--line:#e6dfd2}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font:16px/1.6 Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--off);display:flex;flex-direction:column;min-height:100vh}
+  header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:#fff;border-bottom:1px solid var(--line)}
+  header img{height:46px;width:auto}
+  header span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .bar{height:4px;background:var(--line)}
+  .bar i{display:block;height:100%;width:0;background:var(--gold-d);transition:width .4s ease}
+  main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px 60px}
+  .card{width:100%;max-width:720px}
+  .step{display:none;animation:in .45s ease both}
+  .step.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin:0 0 12px}
+  h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;color:var(--dark);line-height:1.2;margin:0 0 16px}
+  h1{font-size:44px} h2{font-size:32px}
+  p.lead{color:#4a5059;margin:0 0 14px}
+  .hint{font-size:14px;color:var(--muted);margin:-6px 0 22px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 18px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+  .opt:hover{border-color:var(--gold-d);background:#fffdf8}
+  .opt:active{transform:scale(.99)}
+  .opt.sel{border-color:var(--gold-d);background:var(--cream)}
+  .opt .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--off);border:1px solid var(--line);font-size:13px;font-weight:600}
+  .opt.sel .k{background:var(--gold-d);border-color:var(--gold-d);color:#fff}
+  .opt .stars{flex:none;width:96px;color:var(--gold-d);letter-spacing:2px;font-size:15px}
+  .opt .stars s{text-decoration:none;color:#d9d4ca}
+  .opt .t{font-weight:500}
+  .nps{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
+  .nps .opt{justify-content:center;padding:14px 0;font-weight:600}
+  .nps-l{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:10px}
+  textarea{width:100%;min-height:150px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;font:inherit;color:var(--ink);background:#fff;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--gold-d)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 30px;border:0;border-radius:8px;background:var(--gold);color:var(--dark);font:600 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .15s}
+  .btn:hover{background:var(--gold-l)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .back{background:none;border:0;color:var(--muted);font:500 14px Montserrat,sans-serif;cursor:pointer;padding:8px 0}
+  .back:hover{color:var(--ink)}
+  .count{font-size:13px;color:var(--muted)}
+  .scale{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 18px;margin:22px 0 28px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:13.5px;color:#4a5059}
+  .scale b{color:var(--gold-d);font-weight:400;letter-spacing:1px}
+  .who{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 4px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:12px}
+  .who label{display:block;font-size:13px;font-weight:600;color:var(--dark);margin-bottom:6px}
+  .who input{width:100%;height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:var(--off)}
+  .who input:focus{outline:none;border-color:var(--gold-d);background:#fff}
+  .who input.bad{border-color:#b42318}
+  .who + .err{margin:6px 0 18px}
+  .sign{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--dark);margin-top:18px}
+  .err{color:#b42318;font-size:14px;margin-top:12px;min-height:1em}
+  footer{text-align:center;font-size:12px;color:var(--muted);padding:18px}
+  footer a{color:var(--muted)}
+  @media(max-width:600px){
+    header{padding:14px 18px} header img{height:38px} header span{display:none}
+    main{align-items:flex-start;padding:28px 16px 40px}
+    h1{font-size:34px} h2{font-size:26px}
+    .scale{grid-template-columns:1fr 1fr}
+    .who{grid-template-columns:1fr;padding:14px}
+    .nps{grid-template-columns:repeat(6,1fr)}
+    .opt .stars{width:84px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <img src="/assets/images/logos/logo-uniqhaus-official-sm.png" alt="UniqHaus Design and Build">
+  <span>Client Feedback</span>
+</header>
+<div class="bar"><i id="bar"></i></div>
+
+<main><form class="card" id="survey" novalidate>
+
+  <!-- Intro -->
+  <section class="step on" data-step="intro">
+    <p class="eyebrow">Customer Satisfaction Survey</p>
+    <h1>How did we do on your project?</h1>
+    <div class="who">
+      <div><label for="client_name">Your name *</label><input id="client_name" name="client_name" autocomplete="name" placeholder="e.g. Jane Doe"></div>
+      <div><label for="project">Your project</label><input id="project" name="project" placeholder="e.g. Kitchen remodel, Willow Glen"></div>
+    </div>
+    <div class="err" id="err0"></div>
+    <p class="lead">Thank you for trusting UniqHaus as your partner on your recent project.</p>
+    <p class="lead">We are always working to raise the quality of our service, refine how we work, and create a better experience for every client.</p>
+    <p class="lead">We would be grateful if you could take 2 to 3 minutes to share your honest feedback about working with us. Every comment, positive or negative, is valuable and helps UniqHaus keep getting better.</p>
+    <div class="scale">
+      <span><b>★</b> 1 Very dissatisfied</span><span><b>★★</b> 2 Dissatisfied</span><span><b>★★★</b> 3 Neutral</span>
+      <span><b>★★★★</b> 4 Satisfied</span><span><b>★★★★★</b> 5 Very satisfied</span><span>N/A Not applicable</span>
+    </div>
+    <div class="nav"><span class="count">10 questions · about 3 minutes</span><button type="button" class="btn" onclick="start()">Start the survey</button></div>
+  </section>
+  <div id="qs"></div>
+
+  <!-- Thank you -->
+  <section class="step" data-step="done">
+    <p class="eyebrow">Thank you</p>
+    <h1>We truly appreciate your feedback.</h1>
+    <p class="lead">Thank you again for your trust and your valuable input.</p>
+    <p class="lead">We know that no business is perfect, but by listening to our clients we can do better every day.</p>
+    <p class="sign">The UniqHaus Team</p>
+    <div class="nav"><span></span><a class="btn" href="https://theuniqhaus.com" style="text-decoration:none">Visit our website</a></div>
+  </section>
+</form></main>
+
+<footer>UniqHaus Design and Build · San Jose, CA · <a href="https://theuniqhaus.com">theuniqhaus.com</a></footer>
+
+<script>
+/* DEMO = true: test mode, nothing is sent. DEMO = false: answers are emailed to info@theuniqhaus.com via Web3Forms. */
+var DEMO = false;
+var WEB3FORMS_KEY = '236c6650-bfc3-4fec-bc28-acfe81be012a';
+
+var RATING = [['5','Very satisfied'],['4','Satisfied'],['3','Neutral'],['2','Dissatisfied'],['1','Very dissatisfied'],['N/A','Not applicable']];
+var Q = [
+  {id:'q1',type:'rating',tag:'Initial Consultation',q:'How would you rate our team\'s ability to listen, advise, and understand your needs before you signed the contract?'},
+  {id:'q2',type:'rating',tag:'Pricing and Transparency',q:'How would you rate the clarity and transparency of our estimate, scope of work, and contract terms?'},
+  {id:'q3',type:'rating',tag:'Design and Planning',q:'How satisfied are you with the design options and solutions we proposed based on your needs and budget?'},
+  {id:'q4',type:'rating',tag:'Communication',q:'How satisfied are you with our response time, progress updates, and communication throughout the project?'},
+  {id:'q5',type:'rating',tag:'Project Timeline',q:'How would you rate how well we kept to the committed schedule, and how we informed you when changes came up?'},
+  {id:'q6',type:'rating',tag:'Workmanship and Quality',q:'How satisfied are you with the quality of the work, the level of finish, and the attention to detail in every part of the project?'},
+  {id:'q7',type:'rating',tag:'Problem Resolution',q:'When issues or additional costs came up, how would you rate our initiative, sense of responsibility, and the way we resolved them?'},
+  {id:'q8',type:'nps',tag:'Likelihood to Recommend',q:'On a scale from 0 to 10, how likely are you to recommend UniqHaus to a friend, family member, or colleague?'},
+  {id:'q9',type:'text',tag:'What Went Well',q:'What did you appreciate most about working with UniqHaus?',hint:'You are welcome to share an experience, a person, or anything that stood out to you.'},
+  {id:'q10',type:'text',tag:'One Thing to Change',q:'If you could change one thing about working with UniqHaus, what would it be?',hint:'Please be candid, including anything that fell short or bothered you that you never had a chance to mention.'}
+];
+var ans = {}, cur = 0, N = Q.length;
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+
+function stars(v){if(v==='N/A')return '<span class="stars"><s>★★★★★</s></span>';var n=+v;return '<span class="stars">'+'★'.repeat(n)+'<s>'+'★'.repeat(5-n)+'</s></span>';}
+
+$('#qs').innerHTML = Q.map(function(q,i){
+  var n=i+1,h='<section class="step" data-step="'+n+'"><p class="eyebrow">Question '+n+' of '+N+' · '+esc(q.tag)+'</p><h2>'+esc(q.q)+'</h2>';
+  if(q.hint)h+='<p class="hint">'+esc(q.hint)+'</p>';
+  if(q.type==='rating'){
+    h+='<div class="opts">'+RATING.map(function(r){return '<button type="button" class="opt" data-q="'+q.id+'" data-v="'+r[0]+'">'+stars(r[0])+'<span class="t">'+(r[0]==='N/A'?'N/A, ':r[0]+', ')+r[1]+'</span></button>';}).join('')+'</div>';
+  } else if(q.type==='nps'){
+    var b='';for(var k=0;k<=10;k++)b+='<button type="button" class="opt" data-q="'+q.id+'" data-v="'+k+'">'+k+'</button>';
+    h+='<div class="nps">'+b+'</div><div class="nps-l"><span>0 = Definitely would not</span><span>10 = Definitely would</span></div>';
+  } else {
+    h+='<textarea name="'+q.id+'" id="'+q.id+'" placeholder="Type your answer here (optional)"></textarea>';
+  }
+  var last=n===N;
+  h+='<div class="err" id="err'+n+'"></div><div class="nav"><button type="button" class="back" onclick="go('+(n-1)+')">← Back</button>';
+  if(q.type==='text')h+='<button type="button" class="btn" onclick="'+(last?'submitSurvey()':'go('+(n+1)+')')+'">'+(last?'Submit feedback':'Next')+'</button>';
+  else h+='<span class="count">Choose one answer to continue</span>';
+  return h+'</div></section>';
+}).join('');
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.opt');if(!b)return;
+  var q=b.getAttribute('data-q');ans[q]=b.getAttribute('data-v');
+  [].forEach.call(document.querySelectorAll('.opt[data-q="'+q+'"]'),function(x){x.classList.toggle('sel',x===b);});
+  var n=+b.closest('.step').getAttribute('data-step');setTimeout(function(){if(cur===n)go(n+1);},320);
+});
+
+function go(n){
+  cur=n;
+  [].forEach.call(document.querySelectorAll('.step'),function(s){s.classList.remove('on');});
+  var key=n===0?'intro':(n>N?'done':String(n));
+  document.querySelector('.step[data-step="'+key+'"]').classList.add('on');
+  $('#bar').style.width=(n>N?100:Math.round((n-1<0?0:n-1)/N*100))+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+  var ta=document.querySelector('.step.on textarea');if(ta)setTimeout(function(){ta.focus();},350);
+}
+
+function start(){
+  var n=$('#client_name');
+  if(!n.value.trim()){n.classList.add('bad');$('#err0').textContent='Please enter your name so we know who the feedback is from.';n.focus();return;}
+  n.classList.remove('bad');$('#err0').textContent='';go(1);
+}
+$('#client_name').addEventListener('input',function(){this.classList.remove('bad');$('#err0').textContent='';});
+
+/* Optional prefill from the link we send: ?name=Jane%20Doe&project=Kitchen%20Remodel%20Willow%20Glen */
+(function(){var p=new URLSearchParams(location.search);$('#client_name').value=p.get('name')||'';$('#project').value=p.get('project')||'';})();
+
+function label(id,v){
+  if(v==null||v==='')return 'No answer';
+  var q=Q.filter(function(x){return x.id===id;})[0];
+  if(q.type==='rating'){var r=RATING.filter(function(x){return x[0]===v;})[0];return v==='N/A'?'N/A (Not applicable)':v+'/5 ('+r[1]+')';}
+  if(q.type==='nps')return v+'/10';
+  return v;
+}
+
+function submitSurvey(){
+  Q.forEach(function(q){if(q.type==='text')ans[q.id]=$('#'+q.id).value.trim();});
+  var btn=document.querySelector('.step.on .btn');btn.disabled=true;btn.textContent='Sending...';
+  var nps=+ans.q8,ratings=Q.filter(function(q){return q.type==='rating'&&ans[q.id]&&ans[q.id]!=='N/A';}).map(function(q){return +ans[q.id];});
+  var avg=ratings.length?(ratings.reduce(function(a,b){return a+b;},0)/ratings.length).toFixed(1):'n/a';
+  var who=$('#client_name').value||'Anonymous client';
+  var data={access_key:WEB3FORMS_KEY,subject:'Customer survey: NPS '+ans.q8+'/10, avg '+avg+'/5 - '+who,from_name:'UniqHaus Survey',
+    'Client name':who,'Project':$('#project').value||'Not provided','Average rating (Q1-Q7)':avg+'/5',
+    'NPS group':nps>=9?'Promoter':(nps>=7?'Passive':'Detractor')};
+  Q.forEach(function(q,i){data['Q'+(i+1)+'. '+q.tag]=label(q.id,ans[q.id]);});
+  data.botcheck='';
+  if(DEMO){console.log('[DEMO] Survey payload',data);setTimeout(function(){go(N+1);},500);return;}
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+    .then(function(r){return r.json();}).then(function(j){if(!j.success)throw new Error(j.message||'Send failed');go(N+1);})
+    .catch(function(){$('#err'+N).textContent='Sorry, we could not send your feedback. Please check your connection and try again, or email info@theuniqhaus.com.';btn.disabled=false;btn.textContent='Submit feedback';});
+}
+</script>
+</body>
+</html>
