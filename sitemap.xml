@@ -55,7 +55,7 @@
   </url>
   <url>
     <loc>https://theuniqhaus.com/blog.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1064,6 +1064,12 @@
   <url>
     <loc>https://theuniqhaus.com/blog-radiant-floor-heating-cost.html</loc>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://theuniqhaus.com/blog-quartz-vs-quartzite-countertops.html</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
