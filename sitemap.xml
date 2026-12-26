@@ -55,7 +55,7 @@
   </url>
   <url>
     <loc>https://theuniqhaus.com/blog.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1076,6 +1076,12 @@
   <url>
     <loc>https://theuniqhaus.com/blog-hardwood-vs-lvp-flooring-remodel.html</loc>
     <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://theuniqhaus.com/blog-fireplace-remodel-bay-area-rules.html</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
